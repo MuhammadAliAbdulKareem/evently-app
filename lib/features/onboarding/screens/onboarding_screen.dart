@@ -1,13 +1,13 @@
 import 'package:evently_app/core/constants/app_assets.dart';
-import 'package:evently_app/core/providers/settings_provider.dart';
 import 'package:evently_app/core/routes/app_routes.dart';
 import 'package:evently_app/features/onboarding/widgets/onboarding_header.dart';
 import 'package:evently_app/features/onboarding/widgets/onboarding_item.dart';
 import 'package:evently_app/features/onboarding/widgets/onboarding_nav_button.dart';
 import 'package:evently_app/features/onboarding/widgets/page_indicator_dots.dart';
+import 'package:evently_app/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:evently_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -103,7 +103,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     onPressed: () async {
                       if (_currentIndex == pages.length - 1) {
                         await context
-                            .read<SettingsProvider>()
+                            .read<SettingsCubit>()
                             .completeOnboarding();
                         if (!context.mounted) return;
                         Navigator.pushReplacementNamed(

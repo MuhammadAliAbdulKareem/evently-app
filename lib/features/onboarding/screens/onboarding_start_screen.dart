@@ -1,20 +1,21 @@
 import 'package:country_flags/country_flags.dart';
 import 'package:evently_app/core/constants/app_assets.dart';
-import 'package:evently_app/core/providers/settings_provider.dart';
 import 'package:evently_app/core/routes/app_routes.dart';
 import 'package:evently_app/core/theme/app_styles.dart';
 import 'package:evently_app/core/widgets/settings_toggle_row.dart';
 import 'package:evently_app/features/onboarding/widgets/onboarding_header.dart';
+import 'package:evently_app/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:evently_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class OnboardingStartScreen extends StatelessWidget {
   const OnboardingStartScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final settingsProvider = context.watch<SettingsProvider>();
+    final settingsCubit = context.read<SettingsCubit>();
+    final settingsState = context.watch<SettingsCubit>().state;
     final theme = Theme.of(context);
     final localizations = AppLocalizations.of(context)!;
     final isDark = theme.brightness == Brightness.dark;
@@ -53,10 +54,10 @@ class OnboardingStartScreen extends StatelessWidget {
               // Language Row
               SettingsToggleRow(
                 title: localizations.language,
-                currentValue: settingsProvider.locale.languageCode == 'en',
+                currentValue: settingsState.locale.languageCode == 'en',
                 indicatorColor: Colors.transparent,
                 onChanged: (v) {
-                  settingsProvider.changeLanguage(v ? 'en' : 'ar');
+                  settingsCubit.changeLanguage(v ? 'en' : 'ar');
                 },
                 iconBuilder: (value) => Container(
                   width: 34,
@@ -87,7 +88,7 @@ class OnboardingStartScreen extends StatelessWidget {
                 title: localizations.theme,
                 currentValue: !isDark,
                 onChanged: (v) {
-                  settingsProvider.changeTheme(
+                  settingsCubit.changeTheme(
                     v ? ThemeMode.light : ThemeMode.dark,
                   );
                 },
