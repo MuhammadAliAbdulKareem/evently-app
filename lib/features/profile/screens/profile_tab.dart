@@ -1,21 +1,21 @@
+import 'package:evently_app/core/constants/app_assets.dart';
 import 'package:evently_app/core/providers/settings_provider.dart';
 import 'package:evently_app/core/theme/app_styles.dart';
 import 'package:evently_app/features/profile/widgets/language_bottom_sheet.dart';
+import 'package:evently_app/features/profile/widgets/theme_bottom_sheet.dart';
+import 'package:evently_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
-import '../../../core/constants/app_assets.dart';
-import '../../../l10n/app_localizations.dart';
-import '../widgets/theme_bottom_sheet.dart';
 
 class ProfileTab extends StatelessWidget {
   const ProfileTab({super.key});
 
   @override
   Widget build(BuildContext context) {
-    var settingsProvider = Provider.of<SettingsProvider>(context);
-    var localizations = AppLocalizations.of(context)!;
-    var theme = Theme.of(context);
+    final settingsProvider = context.watch<SettingsProvider>();
+    final localizations = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
 
     return Scaffold(
       appBar: AppBar(
@@ -33,8 +33,8 @@ class ProfileTab extends StatelessWidget {
             ),
             decoration: BoxDecoration(
               color: theme.colorScheme.primary,
-              borderRadius: const BorderRadius.only(
-                bottomLeft: Radius.circular(60),
+              borderRadius: const BorderRadiusDirectional.only(
+                bottomStart: Radius.circular(60),
               ),
             ),
             child: Row(
@@ -45,11 +45,11 @@ class ProfileTab extends StatelessWidget {
                   clipBehavior: Clip.antiAlias,
                   decoration: BoxDecoration(
                     color: theme.colorScheme.onPrimary,
-                    borderRadius: const BorderRadius.only(
-                      topLeft: Radius.circular(0),
-                      topRight: Radius.circular(40),
-                      bottomLeft: Radius.circular(40),
-                      bottomRight: Radius.circular(40),
+                    borderRadius: const BorderRadiusDirectional.only(
+                      topStart: Radius.zero,
+                      topEnd: Radius.circular(40),
+                      bottomStart: Radius.circular(40),
+                      bottomEnd: Radius.circular(40),
                     ),
                   ),
                   child: Image.asset(AppAssets.routeLogo, fit: BoxFit.fill),
@@ -61,17 +61,15 @@ class ProfileTab extends StatelessWidget {
                     children: [
                       Text(
                         'John Safwat',
-                        style: AppStyles.roboto22(context).copyWith(
+                        style: AppStyles.inter24(context).copyWith(
                           color: theme.colorScheme.onPrimary,
-                          fontSize: 24,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
                       Text(
                         'johnsafwat.route@gmail.com',
-                        style: AppStyles.inter14(context).copyWith(
+                        style: AppStyles.inter16(context).copyWith(
                           color: theme.colorScheme.onPrimary,
-                          fontSize: 16,
                         ),
                       ),
                     ],
@@ -94,24 +92,18 @@ class ProfileTab extends StatelessWidget {
                     onTap: () {
                       showModalBottomSheet(
                         context: context,
-                        builder: (context) {
-                          return const LanguageBottomSheet();
-                        },
+                        builder: (context) => const LanguageBottomSheet(),
                       );
                     },
                   ),
                   const SizedBox(height: 20),
                   _SettingsRow(
                     label: localizations.theme,
-                    value: settingsProvider.themeMode == ThemeMode.dark
-                        ? localizations.dark
-                        : localizations.light,
+                    value: isDark ? localizations.dark : localizations.light,
                     onTap: () {
                       showModalBottomSheet(
                         context: context,
-                        builder: (context) {
-                          return const ThemeBottomSheet();
-                        },
+                        builder: (context) => const ThemeBottomSheet(),
                       );
                     },
                   ),
@@ -120,7 +112,7 @@ class ProfileTab extends StatelessWidget {
                     width: double.infinity,
                     child: ElevatedButton(
                       onPressed: () {
-                        // Logout logic
+                        // Logout logic will be wired with Firebase Auth
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: theme.colorScheme.error,
@@ -132,13 +124,17 @@ class ProfileTab extends StatelessWidget {
                       child: Row(
                         children: [
                           const SizedBox(width: 20),
-                          Icon(Icons.logout, color: theme.colorScheme.onError),
+                          Icon(
+                            Icons.logout,
+                            size: 24,
+                            color: theme.colorScheme.onError,
+                          ),
                           const SizedBox(width: 10),
                           Text(
                             localizations.logout,
-                            style: AppStyles.inter24(
-                              context,
-                            ).copyWith(color: theme.colorScheme.onError),
+                            style: AppStyles.inter24(context).copyWith(
+                              color: theme.colorScheme.onError,
+                            ),
                           ),
                         ],
                       ),
@@ -168,7 +164,7 @@ class _SettingsRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var theme = Theme.of(context);
+    final theme = Theme.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
