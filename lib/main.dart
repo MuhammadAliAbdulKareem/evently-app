@@ -1,6 +1,8 @@
 import 'package:evently_app/core/routes/app_router.dart';
 import 'package:evently_app/core/routes/app_routes.dart';
 import 'package:evently_app/core/theme/app_theme.dart';
+import 'package:evently_app/features/auth/presentation/cubit/auth_cubit.dart';
+import 'package:evently_app/features/auth/presentation/cubit/auth_state.dart';
 import 'package:evently_app/features/home/providers/events_provider.dart';
 import 'package:evently_app/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:evently_app/features/settings/presentation/cubit/settings_state.dart';
@@ -25,16 +27,19 @@ Future<void> main() async {
   await initDependencies();
 
   final settingsCubit = sl<SettingsCubit>();
+  final authCubit = sl<AuthCubit>();
   final eventsProvider = EventsProvider(prefs: sl<SharedPreferences>());
 
   await Future.wait([
     settingsCubit.loadSettings(),
+    authCubit.checkSession(),
     eventsProvider.loadEvents(),
   ]);
 
   runApp(
     MyApp(
       settingsCubit: settingsCubit,
+      authCubit: authCubit,
       eventsProvider: eventsProvider,
     ),
   );
@@ -48,20 +53,30 @@ class MyApp extends StatelessWidget {
   const MyApp({
     super.key,
     required this.settingsCubit,
+    required this.authCubit,
     required this.eventsProvider,
   });
 
   final SettingsCubit settingsCubit;
+  final AuthCubit authCubit;
   final EventsProvider eventsProvider;
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider.value(
-      value: settingsCubit,
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider.value(value: settingsCubit),
+        BlocProvider.value(value: authCubit),
+      ],
       child: ChangeNotifierProvider.value(
         value: eventsProvider,
         child: BlocBuilder<SettingsCubit, SettingsState>(
           builder: (context, settings) {
+            final isAuthenticated = authCubit.state is AuthAuthenticated;
+            final initialRoute = !settings.hasSeenOnboarding
+                ? AppRoutes.onboardingStart
+                : (isAuthenticated ? AppRoutes.layout : AppRoutes.login);
+
             return MaterialApp(
               title: 'Evently',
               debugShowCheckedModeBanner: false,
@@ -71,9 +86,7 @@ class MyApp extends StatelessWidget {
               theme: AppTheme.getLightTheme(settings.locale.languageCode),
               darkTheme: AppTheme.getDarkTheme(settings.locale.languageCode),
               themeMode: settings.themeMode,
-              initialRoute: settings.hasSeenOnboarding
-                  ? AppRoutes.layout
-                  : AppRoutes.onboardingStart,
+              initialRoute: initialRoute,
               onGenerateRoute: AppRouter.onGenerateRoute,
             );
           },
