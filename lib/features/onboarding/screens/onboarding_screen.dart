@@ -108,7 +108,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         if (!context.mounted) return;
                         Navigator.pushReplacementNamed(
                           context,
-                          AppRoutes.layout,
+                          AppRoutes.login,
                         );
                       } else {
                         _pageController.nextPage(

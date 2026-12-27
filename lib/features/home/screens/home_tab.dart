@@ -1,6 +1,8 @@
 import 'package:evently_app/core/constants/app_colors.dart';
 import 'package:evently_app/core/theme/app_styles.dart';
 import 'package:evently_app/core/utils/size_config.dart';
+import 'package:evently_app/features/auth/presentation/cubit/auth_cubit.dart';
+import 'package:evently_app/features/auth/presentation/cubit/auth_state.dart';
 import 'package:evently_app/features/home/providers/events_provider.dart';
 import 'package:evently_app/features/home/widgets/category_chip.dart';
 import 'package:evently_app/features/home/widgets/event_card.dart';
@@ -18,6 +20,9 @@ class HomeTab extends StatelessWidget {
     final l = AppLocalizations.of(context)!;
     final settingsCubit = context.read<SettingsCubit>();
     final settingsState = context.watch<SettingsCubit>().state;
+    final authState = context.watch<AuthCubit>().state;
+    final userName =
+        authState is AuthAuthenticated ? authState.user.name : 'Evently User';
     final eventsProvider = context.watch<EventsProvider>();
     final isDark = theme.brightness == Brightness.dark;
 
@@ -77,7 +82,7 @@ class HomeTab extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          'John Safwat',
+                          userName,
                           style: AppStyles.inter24(context).copyWith(
                             color: headerFgColor,
                             fontWeight: FontWeight.bold,

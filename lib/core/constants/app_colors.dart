@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 class LightColors {
+  LightColors._();
+
   // Primary colors
   static const Color primary = Color(0xFF5669FF);
   static const Color primaryTransparent = Color(0x005669FF);
@@ -34,6 +36,8 @@ class LightColors {
 }
 
 class DarkColors {
+  DarkColors._();
+
   // Primary colors
   static const Color primary = Color(0xFF101127);
   static const Color background = Color(0xFF101127);

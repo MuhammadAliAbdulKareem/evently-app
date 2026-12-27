@@ -1,5 +1,8 @@
 import 'package:evently_app/core/constants/app_assets.dart';
+import 'package:evently_app/core/routes/app_routes.dart';
 import 'package:evently_app/core/theme/app_styles.dart';
+import 'package:evently_app/features/auth/presentation/cubit/auth_cubit.dart';
+import 'package:evently_app/features/auth/presentation/cubit/auth_state.dart';
 import 'package:evently_app/features/profile/widgets/language_bottom_sheet.dart';
 import 'package:evently_app/features/profile/widgets/theme_bottom_sheet.dart';
 import 'package:evently_app/features/settings/presentation/cubit/settings_cubit.dart';
@@ -13,11 +16,34 @@ class ProfileTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final settingsState = context.watch<SettingsCubit>().state;
+    final authState = context.watch<AuthCubit>().state;
+    final userName =
+        authState is AuthAuthenticated ? authState.user.name : 'Evently User';
+    final userEmail = authState is AuthAuthenticated ? authState.user.email : '';
     final localizations = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
 
-    return Scaffold(
+    return BlocListener<AuthCubit, AuthState>(
+      listener: (context, state) {
+        if (state is AuthUnauthenticated) {
+          Navigator.pushNamedAndRemoveUntil(
+            context,
+            AppRoutes.login,
+            (_) => false,
+          );
+        } else if (state is AuthError) {
+          ScaffoldMessenger.of(context)
+            ..hideCurrentSnackBar()
+            ..showSnackBar(
+              SnackBar(
+                content: Text(state.message),
+                backgroundColor: theme.colorScheme.error,
+              ),
+            );
+        }
+      },
+      child: Scaffold(
       appBar: AppBar(
         backgroundColor: theme.colorScheme.primary,
         toolbarHeight: 0,
@@ -60,18 +86,19 @@ class ProfileTab extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'John Safwat',
+                        userName,
                         style: AppStyles.inter24(context).copyWith(
                           color: theme.colorScheme.onPrimary,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
-                      Text(
-                        'johnsafwat.route@gmail.com',
-                        style: AppStyles.inter16(context).copyWith(
-                          color: theme.colorScheme.onPrimary,
+                      if (userEmail.isNotEmpty)
+                        Text(
+                          userEmail,
+                          style: AppStyles.inter16(context).copyWith(
+                            color: theme.colorScheme.onPrimary,
+                          ),
                         ),
-                      ),
                     ],
                   ),
                 ),
@@ -111,9 +138,7 @@ class ProfileTab extends StatelessWidget {
                   SizedBox(
                     width: double.infinity,
                     child: ElevatedButton(
-                      onPressed: () {
-                        // Logout logic will be wired with Firebase Auth
-                      },
+                      onPressed: () => context.read<AuthCubit>().signOut(),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: theme.colorScheme.error,
                         padding: const EdgeInsets.symmetric(vertical: 16),
@@ -147,6 +172,7 @@ class ProfileTab extends StatelessWidget {
           ),
         ],
       ),
+    ),
     );
   }
 }
