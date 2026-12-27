@@ -3,113 +3,71 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class AppStyles {
-  static TextStyle poppins64Bold(BuildContext context) {
-    return GoogleFonts.poppins(
-      fontSize: getResponsiveFontSize(context, fontSize: 64),
-      fontWeight: FontWeight.bold,
-      height: 38 / 64, // ~0.59
-    );
+  static bool _isArabic(BuildContext context) {
+    try {
+      return Localizations.localeOf(context).languageCode == 'ar';
+    } catch (_) {
+      return false;
+    }
   }
 
   static TextStyle jockeyOne36(BuildContext context) {
     return GoogleFonts.jockeyOne(
-      fontSize: getResponsiveFontSize(context, fontSize: 36),
+      fontSize: 36.sp(context),
       fontWeight: FontWeight.normal,
       color: Theme.of(context).colorScheme.primary,
     );
   }
 
-  static TextStyle poppins36(BuildContext context) {
-    return GoogleFonts.poppins(
-      fontSize: getResponsiveFontSize(context, fontSize: 36),
-      fontWeight: FontWeight.normal,
-      height: 38 / 36, // ~1.05
-    );
-  }
-
   static TextStyle inter24(BuildContext context) {
+    if (_isArabic(context)) {
+      return GoogleFonts.cairo(
+        fontSize: 24.sp(context),
+        fontWeight: FontWeight.normal,
+      );
+    }
     return GoogleFonts.inter(
-      fontSize: getResponsiveFontSize(context, fontSize: 24),
+      fontSize: 24.sp(context),
       fontWeight: FontWeight.normal,
-    );
-  }
-
-  static TextStyle roboto22(BuildContext context) {
-    return GoogleFonts.roboto(
-      fontSize: getResponsiveFontSize(context, fontSize: 22),
-      fontWeight: FontWeight.normal,
-      height: 28 / 22, // ~1.27
     );
   }
 
   static TextStyle inter20(BuildContext context) {
+    if (_isArabic(context)) {
+      return GoogleFonts.cairo(
+        fontSize: 20.sp(context),
+        fontWeight: FontWeight.normal,
+      );
+    }
     return GoogleFonts.inter(
-      fontSize: getResponsiveFontSize(context, fontSize: 20),
+      fontSize: 20.sp(context),
       fontWeight: FontWeight.normal,
-    );
-  }
-
-  static TextStyle inter20Thin(BuildContext context) {
-    return GoogleFonts.inter(
-      fontSize: getResponsiveFontSize(context, fontSize: 20),
-      fontWeight: FontWeight
-          .w400, // Assuming "Thin" implies 83% line height context but usually weight. Kept normal weight unless specified.
-      height: 0.83,
-    );
-  }
-
-  static TextStyle inter20Large(BuildContext context) {
-    return GoogleFonts.inter(
-      fontSize: getResponsiveFontSize(context, fontSize: 20),
-      fontWeight: FontWeight.normal,
-      height: 1.4,
     );
   }
 
   static TextStyle inter16(BuildContext context) {
+    if (_isArabic(context)) {
+      return GoogleFonts.cairo(
+        fontSize: 16.sp(context),
+        fontWeight: FontWeight.normal,
+      );
+    }
     return GoogleFonts.inter(
-      fontSize: getResponsiveFontSize(context, fontSize: 16),
-      fontWeight: FontWeight.normal,
-    );
-  }
-
-  static TextStyle sfPro14(BuildContext context) {
-    // SF Pro isn't in Google Fonts. Fallback to default or specify family.
-    return TextStyle(
-      fontFamily: 'SF Pro Display',
-      fontSize: getResponsiveFontSize(context, fontSize: 14),
+      fontSize: 16.sp(context),
       fontWeight: FontWeight.normal,
     );
   }
 
   static TextStyle inter14(BuildContext context) {
+    if (_isArabic(context)) {
+      return GoogleFonts.cairo(
+        fontSize: 14.sp(context),
+        fontWeight: FontWeight.normal,
+      );
+    }
     return GoogleFonts.inter(
-      fontSize: getResponsiveFontSize(context, fontSize: 14),
+      fontSize: 14.sp(context),
       fontWeight: FontWeight.normal,
-    );
-  }
-
-  static TextStyle inter14Thin(BuildContext context) {
-    return GoogleFonts.inter(
-      fontSize: getResponsiveFontSize(context, fontSize: 14),
-      fontWeight: FontWeight.normal,
-      height: 0.83,
-    );
-  }
-
-  static TextStyle inter14Large(BuildContext context) {
-    return GoogleFonts.inter(
-      fontSize: getResponsiveFontSize(context, fontSize: 14),
-      fontWeight: FontWeight.normal,
-      height: 1.4,
-    );
-  }
-
-  static TextStyle inter12Large(BuildContext context) {
-    return GoogleFonts.inter(
-      fontSize: getResponsiveFontSize(context, fontSize: 12),
-      fontWeight: FontWeight.normal,
-      height: 1.4,
     );
   }
 }

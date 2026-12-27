@@ -19,6 +19,7 @@ class AppRouter {
           settings: settings,
         );
       case AppRoutes.layout:
+      case AppRoutes.home:
         return MaterialPageRoute(
           builder: (_) => const LayoutScreen(),
           settings: settings,

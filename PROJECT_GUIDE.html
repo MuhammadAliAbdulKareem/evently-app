@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دليل ملفات مشروع Evently</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #0f172a;
+      color: #f8fafc;
+    }
+    .badge {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body class="p-4 md:p-8 antialiased">
+
+  <!-- Header -->
+  <header class="max-w-6xl mx-auto mb-6 bg-slate-800 border border-slate-700 rounded-2xl p-6 shadow-xl">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-xl bg-blue-600 flex items-center justify-center text-white font-bold text-2xl shadow-lg">
+            🎉
+          </div>
+          <div>
+            <h1 class="text-2xl font-bold text-white">دليل ملفات مشروع Evently</h1>
+            <p class="text-sm text-slate-400">استعراض تفاعلي وشامل لوظيفة كل ملف في المشروع ومحتوياته البرمجية</p>
+          </div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="badge bg-blue-500/20 text-blue-400 border border-blue-500/30">📂 28 ملف مشروح</span>
+        <span class="badge bg-purple-500/20 text-purple-400 border border-purple-500/30">🧩 5 ميزات أساسية</span>
+        <span class="badge bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">⚡ Feature-First Architecture</span>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="mt-6 flex flex-col md:flex-row gap-3">
+      <div class="relative flex-1">
+        <input 
+          type="text" 
+          id="searchInput" 
+          placeholder="ابحث باسم الملف، المسار، أو الوظيفة..." 
+          class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition"
+        >
+        <span class="absolute left-3 top-2.5 text-slate-500 text-sm">🔍</span>
+      </div>
+
+      <div class="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs">
+        <button onclick="filterCategory('all')" class="filter-btn active px-3 py-2 rounded-xl border border-blue-500 bg-blue-600 text-white font-medium transition" data-cat="all">الكل</button>
+        <button onclick="filterCategory('core')" class="filter-btn px-3 py-2 rounded-xl border border-slate-700 bg-slate-800 text-slate-300 hover:text-white transition" data-cat="core">Core (الأساسي)</button>
+        <button onclick="filterCategory('onboarding')" class="filter-btn px-3 py-2 rounded-xl border border-slate-700 bg-slate-800 text-slate-300 hover:text-white transition" data-cat="onboarding">Onboarding</button>
+        <button onclick="filterCategory('home')" class="filter-btn px-3 py-2 rounded-xl border border-slate-700 bg-slate-800 text-slate-300 hover:text-white transition" data-cat="home">Home (الفعاليات)</button>
+        <button onclick="filterCategory('profile')" class="filter-btn px-3 py-2 rounded-xl border border-slate-700 bg-slate-800 text-slate-300 hover:text-white transition" data-cat="profile">Profile</button>
+        <button onclick="filterCategory('layout')" class="filter-btn px-3 py-2 rounded-xl border border-slate-700 bg-slate-800 text-slate-300 hover:text-white transition" data-cat="layout">Layout</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Grid -->
+  <main class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4" id="cardsContainer">
+
+    <!-- Card 1: main.dart -->
+    <div class="file-card bg-slate-800 border border-slate-700 rounded-2xl p-5 shadow-md hover:border-blue-500/50 transition flex flex-col justify-between" data-category="core">
+      <div>
+        <div class="flex items-start justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">🚀</span>
+            <h3 class="font-bold text-base text-white font-mono">main.dart</h3>
+          </div>
+          <span class="badge bg-blue-500/20 text-blue-400">Root / Entry</span>
+        </div>
+        <p class="text-xs text-slate-400 font-mono mb-3 dir-ltr text-right">lib/main.dart</p>
+        <p class="text-sm text-slate-200 leading-relaxed mb-4">
+          نقطة الانطلاق الأولى للتطبيق، تقوم بتهيئة شاشة البداية (Splash)، وتمرير مزود الإعدادات (SettingsProvider)، وبناء MaterialApp بالثيم واللغة والمسارات المحددة.
+        </p>
+      </div>
+      <div class="border-t border-slate-700 pt-3 mt-2 text-xs text-slate-400 flex flex-wrap gap-2">
+        <span class="bg-slate-900 px-2 py-1 rounded">main()</span>
+        <span class="bg-slate-900 px-2 py-1 rounded">FlutterNativeSplash</span>
+        <span class="bg-slate-900 px-2 py-1 rounded">MultiProvider</span>
+      </div>
+    </div>
+
+    <!-- Card 2: settings_provider.dart -->
+    <div class="file-card bg-slate-800 border border-slate-700 rounded-2xl p-5 shadow-md hover:border-blue-500/50 transition flex flex-col justify-between" data-category="core">
+      <div>
+        <div class="flex items-start justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">⚙️</span>
+            <h3 class="font-bold text-base text-white font-mono">settings_provider.dart</h3>
+          </div>
+          <span class="badge bg-purple-500/20 text-purple-400">State Management</span>
+        </div>
+        <p class="text-xs text-slate-400 font-mono mb-3 dir-ltr text-right">lib/core/providers/settings_provider.dart</p>
+        <p class="text-sm text-slate-200 leading-relaxed mb-4">
+          يدير حالة لغة التطبيق (العربية / الإنجليزية) وحالة الثيم (فاتح / داكن)، ويقوم بحفظها واسترجاعها تلقائياً من ذاكرة الهاتف عبر SharedPreferences.
+        </p>
+      </div>
+      <div class="border-t border-slate-700 pt-3 mt-2 text-xs text-slate-400 flex flex-wrap gap-2">
+        <span class="bg-slate-900 px-2 py-1 rounded">changeTheme()</span>
+        <span class="bg-slate-900 px-2 py-1 rounded">changeLanguage()</span>
+        <span class="bg-slate-900 px-2 py-1 rounded">SharedPreferences</span>
+      </div>
+    </div>
+
+    <!-- Card 3: app_assets.dart -->
+    <div class="file-card bg-slate-800 border border-slate-700 rounded-2xl p-5 shadow-md hover:border-blue-500/50 transition flex flex-col justify-between" data-category="core">
+      <div>
+        <div class="flex items-start justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">🖼️</span>
+            <h3 class="font-bold text-base text-white font-mono">app_assets.dart</h3>
+          </div>
+          <span class="badge bg-amber-500/20 text-amber-400">Constants</span>
+        </div>
+        <p class="text-xs text-slate-400 font-mono mb-3 dir-ltr text-right">lib/core/constants/app_assets.dart</p>
+        <p class="text-sm text-slate-200 leading-relaxed mb-4">
+          يجمع كل مسارات الصور وملفات الـ SVG كمتغيرات ثابتة (مثل اللوجو، صور الـ Onboarding، أيقونات شريط التنقل، وخلفيات كروت الفعاليات).
+        </p>
+      </div>
+      <div class="border-t border-slate-700 pt-3 mt-2 text-xs text-slate-400 flex flex-wrap gap-2">
+        <span class="bg-slate-900 px-2 py-1 rounded">AppAssets</span>
+        <span class="bg-slate-900 px-2 py-1 rounded">birthdayBgCard</span>
+        <span class="bg-slate-900 px-2 py-1 rounded">homeIconFilled</span>
+      </div>
+    </div>
+
+    <!-- Card 4: app_colors.dart -->
+    <div class="file-card bg-slate-800 border border-slate-700 rounded-2xl p-5 shadow-md hover:border-blue-500/50 transition flex flex-col justify-between" data-category="core">
+      <div>
+        <div class="flex items-start justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">🎨</span>
+            <h3 class="font-bold text-base text-white font-mono">app_colors.dart</h3>
+          </div>
+          <span class="badge bg-amber-500/20 text-amber-400">Constants</span>
+        </div>
+        <p class="text-xs text-slate-400 font-mono mb-3 dir-ltr text-right">lib/core/constants/app_colors.dart</p>
+        <p class="text-sm text-slate-200 leading-relaxed mb-4">
+          يحتوي على درجات الألوان المعتمدة للتطبيق مقسمة في كلاسين: LightColors (الأزرق الأساسي والخلفية الفاتحة) و DarkColors (الخلفية الداكنة وتدرجات الرمادي).
+        </p>
+      </div>
+      <div class="border-t border-slate-700 pt-3 mt-2 text-xs text-slate-400 flex flex-wrap gap-2">
+        <span class="bg-slate-900 px-2 py-1 rounded">LightColors</span>
+        <span class="bg-slate-900 px-2 py-1 rounded">DarkColors</span>
+        <span class="bg-slate-900 px-2 py-1 rounded">primary: 0xFF5669FF</span>
+      </div>
+    </div>
+
+    <!-- Card 5: app_theme.dart -->
+    <div class="file-card bg-slate-800 border border-slate-700 rounded-2xl p-5 shadow-md hover:border-blue-500/50 transition flex flex-col justify-between" data-category="core">
+      <div>
+        <div class="flex items-start justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">🎭</span>
+            <h3 class="font-bold text-base text-white font-mono">app_theme.dart</h3>
+          </div>
+          <span class="badge bg-indigo-500/20 text-indigo-400">Theme</span>
+        </div>
+        <p class="text-xs text-slate-400 font-mono mb-3 dir-ltr text-right">lib/core/theme/app_theme.dart</p>
+        <p class="text-sm text-slate-200 leading-relaxed mb-4">
+          يبني إعدادات ThemeData للوضعين الفاتح والداكن، ويحدد نوع الخط بذكاء: يختار خط Cairo للنصوص العربية، وخط Inter للنصوص الإنجليزية.
+        </p>
+      </div>
+      <div class="border-t border-slate-700 pt-3 mt-2 text-xs text-slate-400 flex flex-wrap gap-2">
+        <span class="bg-slate-900 px-2 py-1 rounded">getLightTheme()</span>
+        <span class="bg-slate-900 px-2 py-1 rounded">getDarkTheme()</span>
+        <span class="bg-slate-900 px-2 py-1 rounded">GoogleFonts</span>
+      </div>
+    </div>
+
+    <!-- Card 6: app_styles.dart -->
+    <div class="file-card bg-slate-800 border border-slate-700 rounded-2xl p-5 shadow-md hover:border-blue-500/50 transition flex flex-col justify-between" data-category="core">
+      <div>
+        <div class="flex items-start justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">🔤</span>
+            <h3 class="font-bold text-base text-white font-mono">app_styles.dart</h3>
+          </div>
+          <span class="badge bg-indigo-500/20 text-indigo-400">Typography</span>
+        </div>
+        <p class="text-xs text-slate-400 font-mono mb-3 dir-ltr text-right">lib/core/theme/app_styles.dart</p>
+        <p class="text-sm text-slate-200 leading-relaxed mb-4">
+          يجمع أنماط وأحجام الخطوط في دوال ثابتة (مثل inter24, inter16)، ويقوم بضبط أحجام الخطوط تلقائياً لتكون متجاوبة مع حجم الشاشة عبر .sp(context).
+        </p>
+      </div>
+      <div class="border-t border-slate-700 pt-3 mt-2 text-xs text-slate-400 flex flex-wrap gap-2">
+        <span class="bg-slate-900 px-2 py-1 rounded">inter24()</span>
+        <span class="bg-slate-900 px-2 py-1 rounded">jockeyOne36()</span>
+        <span class="bg-slate-900 px-2 py-1 rounded">.sp(context)</span>
+      </div>
+    </div>
+
+    <!-- Card 7: app_routes & router -->
+    <div class="file-card bg-slate-800 border border-slate-700 rounded-2xl p-5 shadow-md hover:border-blue-500/50 transition flex flex-col justify-between" data-category="core">
+      <div>
+        <div class="flex items-start justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">🗺️</span>
+            <h3 class="font-bold text-base text-white font-mono">app_routes & router</h3>
+          </div>
+          <span class="badge bg-cyan-500/20 text-cyan-400">Navigation</span>
+        </div>
+        <p class="text-xs text-slate-400 font-mono mb-3 dir-ltr text-right">lib/core/routes/</p>
+        <p class="text-sm text-slate-200 leading-relaxed mb-4">
+          ملف app_routes يحتوي على أسماء المسارات الثابتة (/onboardingStart, /layout...)، وملف app_router مسؤول عن استقبال المسار وبناء شاشته المقابلة عبر onGenerateRoute.
+        </p>
+      </div>
+      <div class="border-t border-slate-700 pt-3 mt-2 text-xs text-slate-400 flex flex-wrap gap-2">
+        <span class="bg-slate-900 px-2 py-1 rounded">AppRoutes</span>
+        <span class="bg-slate-900 px-2 py-1 rounded">onGenerateRoute()</span>
+      </div>
+    </div>
+
+    <!-- Card 8: size_config & strings -->
+    <div class="file-card bg-slate-800 border border-slate-700 rounded-2xl p-5 shadow-md hover:border-blue-500/50 transition flex flex-col justify-between" data-category="core">
+      <div>
+        <div class="flex items-start justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">📐</span>
+            <h3 class="font-bold text-base text-white font-mono">utils (size & strings)</h3>
+          </div>
+          <span class="badge bg-teal-500/20 text-teal-400">Utils</span>
+        </div>
+        <p class="text-xs text-slate-400 font-mono mb-3 dir-ltr text-right">lib/core/utils/</p>
+        <p class="text-sm text-slate-200 leading-relaxed mb-4">
+          size_config يحسب أبعاد الشاشة ومقياس الخطوط المتجاوبة عبر .sp(context). وملف string_extensions يوفر دالة replaceArabicNumber لتحويل الأرقام الإنجليزية لأرقام عربية.
+        </p>
+      </div>
+      <div class="border-t border-slate-700 pt-3 mt-2 text-xs text-slate-400 flex flex-wrap gap-2">
+        <span class="bg-slate-900 px-2 py-1 rounded">ResponsiveText</span>
+        <span class="bg-slate-900 px-2 py-1 rounded">replaceArabicNumber</span>
+      </div>
+    </div>
+
+    <!-- Card 9: core widgets -->
+    <div class="file-card bg-slate-800 border border-slate-700 rounded-2xl p-5 shadow-md hover:border-blue-500/50 transition flex flex-col justify-between" data-category="core">
+      <div>
+        <div class="flex items-start justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">🎛️</span>
+            <h3 class="font-bold text-base text-white font-mono">core widgets</h3>
+          </div>
+          <span class="badge bg-emerald-500/20 text-emerald-400">Reusable UI</span>
+        </div>
+        <p class="text-xs text-slate-400 font-mono mb-3 dir-ltr text-right">lib/core/widgets/</p>
+        <p class="text-sm text-slate-200 leading-relaxed mb-4">
+          ويدجتس مكررة الاستخدام: settings_toggle_row (سطر سويتش متحرك للإعدادات)، custom_tab_switch (سويتش منزلق أنيق)، و selection_bottom_sheet (قائمة خيارات سفلية عامة).
+        </p>
+      </div>
+      <div class="border-t border-slate-700 pt-3 mt-2 text-xs text-slate-400 flex flex-wrap gap-2">
+        <span class="bg-slate-900 px-2 py-1 rounded">SettingsToggleRow</span>
+        <span class="bg-slate-900 px-2 py-1 rounded">SelectionBottomSheet</span>
+      </div>
+    </div>
+
+    <!-- Card 10: onboarding_start_screen.dart -->
+    <div class="file-card bg-slate-800 border border-slate-700 rounded-2xl p-5 shadow-md hover:border-blue-500/50 transition flex flex-col justify-between" data-category="onboarding">
+      <div>
+        <div class="flex items-start justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">🏁</span>
+            <h3 class="font-bold text-base text-white font-mono">onboarding_start_screen</h3>
+          </div>
+          <span class="badge bg-rose-500/20 text-rose-400">Onboarding</span>
+        </div>
+        <p class="text-xs text-slate-400 font-mono mb-3 dir-ltr text-right">lib/features/onboarding/screens/onboarding_start_screen.dart</p>
+        <p class="text-sm text-slate-200 leading-relaxed mb-4">
+          الشاشة الأولى بعد تثبيت التطبيق؛ تقوم بإخفاء شاشة الـ Splash، وتتيح للمستخدم تحديد لغة وثيم التطبيق مبكراً عبر سويتشات أنيميشن بأعلام الدول وزر "Let's Start".
+        </p>
+      </div>
+      <div class="border-t border-slate-700 pt-3 mt-2 text-xs text-slate-400 flex flex-wrap gap-2">
+        <span class="bg-slate-900 px-2 py-1 rounded">FlutterNativeSplash.remove()</span>
+        <span class="bg-slate-900 px-2 py-1 rounded">CountryFlag</span>
+      </div>
+    </div>
+
+    <!-- Card 11: onboarding_screen.dart -->
+    <div class="file-card bg-slate-800 border border-slate-700 rounded-2xl p-5 shadow-md hover:border-blue-500/50 transition flex flex-col justify-between" data-category="onboarding">
+      <div>
+        <div class="flex items-start justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">📖</span>
+            <h3 class="font-bold text-base text-white font-mono">onboarding_screen</h3>
+          </div>
+          <span class="badge bg-rose-500/20 text-rose-400">Onboarding</span>
+        </div>
+        <p class="text-xs text-slate-400 font-mono mb-3 dir-ltr text-right">lib/features/onboarding/screens/onboarding_screen.dart</p>
+        <p class="text-sm text-slate-200 leading-relaxed mb-4">
+          شاشة تعريفية من 3 صفحات عبر PageView مع مؤشر نقاط وأزرار تنقل للأمام والخلف. بعد آخر صفحة تنقل المستخدم مباشرة إلى شاشة التطبيق الرئيسية (LayoutScreen).
+        </p>
+      </div>
+      <div class="border-t border-slate-700 pt-3 mt-2 text-xs text-slate-400 flex flex-wrap gap-2">
+        <span class="bg-slate-900 px-2 py-1 rounded">PageView</span>
+        <span class="bg-slate-900 px-2 py-1 rounded">PageIndicatorDots</span>
+        <span class="bg-slate-900 px-2 py-1 rounded">Navigator.pushReplacement</span>
+      </div>
+    </div>
+
+    <!-- Card 12: layout_screen.dart -->
+    <div class="file-card bg-slate-800 border border-slate-700 rounded-2xl p-5 shadow-md hover:border-blue-500/50 transition flex flex-col justify-between" data-category="layout">
+      <div>
+        <div class="flex items-start justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">📱</span>
+            <h3 class="font-bold text-base text-white font-mono">layout_screen.dart</h3>
+          </div>
+          <span class="badge bg-blue-500/20 text-blue-400">Shell / Nav</span>
+        </div>
+        <p class="text-xs text-slate-400 font-mono mb-3 dir-ltr text-right">lib/features/layout/screens/layout_screen.dart</p>
+        <p class="text-sm text-slate-200 leading-relaxed mb-4">
+          الشاشة الحاوية للتطبيق بعد الدخول؛ تحتوي على شريط التنقل السفلي (BottomNavigationBar) بأربع وجهات: Home، Map، Love، Profile، وزر عائم (+) في المنتصف لإضافة حدث جديد.
+        </p>
+      </div>
+      <div class="border-t border-slate-700 pt-3 mt-2 text-xs text-slate-400 flex flex-wrap gap-2">
+        <span class="bg-slate-900 px-2 py-1 rounded">BottomNavigationBar</span>
+        <span class="bg-slate-900 px-2 py-1 rounded">FloatingActionButton</span>
+      </div>
+    </div>
+
+    <!-- Card 13: event_model.dart -->
+    <div class="file-card bg-slate-800 border border-slate-700 rounded-2xl p-5 shadow-md hover:border-blue-500/50 transition flex flex-col justify-between" data-category="home">
+      <div>
+        <div class="flex items-start justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">📦</span>
+            <h3 class="font-bold text-base text-white font-mono">event_model.dart</h3>
+          </div>
+          <span class="badge bg-emerald-500/20 text-emerald-400">Data Model</span>
+        </div>
+        <p class="text-xs text-slate-400 font-mono mb-3 dir-ltr text-right">lib/features/home/models/event_model.dart</p>
+        <p class="text-sm text-slate-200 leading-relaxed mb-4">
+          كلاس يمثل بنية بيانات الفعالية: المعرف (id)، العنوان، الوصف، صور الخلفية الفاتحة والداكنة، اليوم والشهر، تصنيف الحدث، وحالة الإضافة للمفضلة (isFavorite).
+        </p>
+      </div>
+      <div class="border-t border-slate-700 pt-3 mt-2 text-xs text-slate-400 flex flex-wrap gap-2">
+        <span class="bg-slate-900 px-2 py-1 rounded">EventModel</span>
+        <span class="bg-slate-900 px-2 py-1 rounded">bgImageLight / Dark</span>
+        <span class="bg-slate-900 px-2 py-1 rounded">isFavorite</span>
+      </div>
+    </div>
+
+    <!-- Card 14: home_tab.dart -->
+    <div class="file-card bg-slate-800 border border-slate-700 rounded-2xl p-5 shadow-md hover:border-blue-500/50 transition flex flex-col justify-between" data-category="home">
+      <div>
+        <div class="flex items-start justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">🎪</span>
+            <h3 class="font-bold text-base text-white font-mono">home_tab.dart</h3>
+          </div>
+          <span class="badge bg-emerald-500/20 text-emerald-400">Screen</span>
+        </div>
+        <p class="text-xs text-slate-400 font-mono mb-3 dir-ltr text-right">lib/features/home/screens/home_tab.dart</p>
+        <p class="text-sm text-slate-200 leading-relaxed mb-4">
+          شاشة الفعاليات الرئيسية؛ تضم هيدر أزرق بمعلومات المستخدم والموقع، وشريط فلاتر أفقي للتصنيفات (رياضة، عيد ميلاد، ورش عمل...)، وقائمة ListView لعرض بطاقات الفعاليات.
+        </p>
+      </div>
+      <div class="border-t border-slate-700 pt-3 mt-2 text-xs text-slate-400 flex flex-wrap gap-2">
+        <span class="bg-slate-900 px-2 py-1 rounded">CategoryChip</span>
+        <span class="bg-slate-900 px-2 py-1 rounded">filteredEvents</span>
+        <span class="bg-slate-900 px-2 py-1 rounded">ListView.builder</span>
+      </div>
+    </div>
+
+    <!-- Card 15: event_card.dart -->
+    <div class="file-card bg-slate-800 border border-slate-700 rounded-2xl p-5 shadow-md hover:border-blue-500/50 transition flex flex-col justify-between" data-category="home">
+      <div>
+        <div class="flex items-start justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">🎫</span>
+            <h3 class="font-bold text-base text-white font-mono">event_card & badge</h3>
+          </div>
+          <span class="badge bg-emerald-500/20 text-emerald-400">Card Widget</span>
+        </div>
+        <p class="text-xs text-slate-400 font-mono mb-3 dir-ltr text-right">lib/features/home/widgets/</p>
+        <p class="text-sm text-slate-200 leading-relaxed mb-4">
+          event_card تبني كارت الفعالية بالصورة المتوافقة مع الثيم وشارة التاريخ (event_date_badge) وتدرج لوني للنص وزر القلب للمفضلة، مع ويدجت category_chip للفلاتر.
+        </p>
+      </div>
+      <div class="border-t border-slate-700 pt-3 mt-2 text-xs text-slate-400 flex flex-wrap gap-2">
+        <span class="bg-slate-900 px-2 py-1 rounded">EventCard</span>
+        <span class="bg-slate-900 px-2 py-1 rounded">EventDateBadge</span>
+        <span class="bg-slate-900 px-2 py-1 rounded">CategoryChip</span>
+      </div>
+    </div>
+
+    <!-- Card 16: profile_tab.dart -->
+    <div class="file-card bg-slate-800 border border-slate-700 rounded-2xl p-5 shadow-md hover:border-blue-500/50 transition flex flex-col justify-between" data-category="profile">
+      <div>
+        <div class="flex items-start justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">👤</span>
+            <h3 class="font-bold text-base text-white font-mono">profile_tab & sheets</h3>
+          </div>
+          <span class="badge bg-fuchsia-500/20 text-fuchsia-400">Profile / Settings</span>
+        </div>
+        <p class="text-xs text-slate-400 font-mono mb-3 dir-ltr text-right">lib/features/profile/</p>
+        <p class="text-sm text-slate-200 leading-relaxed mb-4">
+          profile_tab تعرض بيانات الحساب وخيارات تغيير اللغة والثيم وزر الخروج، وتستدعي language_bottom_sheet و theme_bottom_sheet لعرض الخيارات واختيارها فوراً.
+        </p>
+      </div>
+      <div class="border-t border-slate-700 pt-3 mt-2 text-xs text-slate-400 flex flex-wrap gap-2">
+        <span class="bg-slate-900 px-2 py-1 rounded">LanguageBottomSheet</span>
+        <span class="bg-slate-900 px-2 py-1 rounded">ThemeBottomSheet</span>
+        <span class="bg-slate-900 px-2 py-1 rounded">Logout</span>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const cards = document.querySelectorAll('.file-card');
+
+    searchInput.addEventListener('input', (e) => {
+      const query = e.target.value.toLowerCase().trim();
+      cards.forEach(card => {
+        const text = card.innerText.toLowerCase();
+        if (text.includes(query)) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    });
+
+    function filterCategory(category) {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.getAttribute('data-cat') === category) {
+          btn.classList.add('active', 'border-blue-500', 'bg-blue-600', 'text-white');
+          btn.classList.remove('text-slate-300', 'bg-slate-800');
+        } else {
+          btn.classList.remove('active', 'border-blue-500', 'bg-blue-600', 'text-white');
+          btn.classList.add('text-slate-300', 'bg-slate-800');
+        }
+      });
+
+      cards.forEach(card => {
+        const cardCat = card.getAttribute('data-category');
+        if (category === 'all' || cardCat === category) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+  </script>
+</body>
+</html>
+

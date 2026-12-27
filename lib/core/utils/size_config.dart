@@ -3,31 +3,29 @@ import 'package:flutter/material.dart';
 class SizeConfig {
   static const double desktop = 1200;
   static const double tablet = 800;
-  static late double width, height;
 
-  static init(BuildContext context) {
-    width = MediaQuery.of(context).size.width;
-    height = MediaQuery.of(context).size.height;
-  }
+  static double width(BuildContext context) => MediaQuery.sizeOf(context).width;
+  static double height(BuildContext context) => MediaQuery.sizeOf(context).height;
 }
 
-double getResponsiveFontSize(BuildContext context, {required double fontSize}) {
-  double scaleFactor = getScaleFactor(context);
-  double responsiveFontSize = fontSize * scaleFactor;
+extension ResponsiveText on num {
+  double sp(BuildContext context) {
+    double width = MediaQuery.sizeOf(context).width;
+    double scaleFactor;
 
-  double lowerLimit = fontSize * 0.8;
-  double upperLimit = fontSize * 1.2;
+    if (width < SizeConfig.tablet) {
+      scaleFactor = width / 375;
+    } else if (width < SizeConfig.desktop) {
+      scaleFactor = width / 800;
+    } else {
+      scaleFactor = width / 1200;
+    }
 
-  return responsiveFontSize.clamp(lowerLimit, upperLimit);
-}
+    double responsiveFontSize = this * scaleFactor;
 
-double getScaleFactor(BuildContext context) {
-  double width = MediaQuery.sizeOf(context).width;
-  if (width < SizeConfig.tablet) {
-    return width / 550;
-  } else if (width < SizeConfig.desktop) {
-    return width / 1000;
-  } else {
-    return width / 1200;
+    double lowerLimit = this * 0.8;
+    double upperLimit = this * 1.3;
+
+    return responsiveFontSize.clamp(lowerLimit, upperLimit);
   }
 }

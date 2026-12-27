@@ -139,6 +139,246 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'English'**
   String get english;
+
+  /// No description provided for @personalizeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Personalize Your Experience'**
+  String get personalizeTitle;
+
+  /// No description provided for @personalizeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your preferred theme and language to get started with a comfortable, tailored experience that suits your style.'**
+  String get personalizeDescription;
+
+  /// No description provided for @letsStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s Start'**
+  String get letsStart;
+
+  /// No description provided for @onboardingTitle1.
+  ///
+  /// In en, this message translates to:
+  /// **'Find Events That Inspire You'**
+  String get onboardingTitle1;
+
+  /// No description provided for @onboardingDesc1.
+  ///
+  /// In en, this message translates to:
+  /// **'Dive into a world of events crafted to fit your unique interests. Whether you\'re into live music, art workshops, professional networking, or simply discovering new experiences, we have something for everyone. Our curated recommendations will help you explore, connect, and make the most of every opportunity around you.'**
+  String get onboardingDesc1;
+
+  /// No description provided for @onboardingTitle2.
+  ///
+  /// In en, this message translates to:
+  /// **'Effortless Event Planning'**
+  String get onboardingTitle2;
+
+  /// No description provided for @onboardingDesc2.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the hassle out of organizing events with our all-in-one planning tools. From setting up invites and managing RSVPs to scheduling reminders and coordinating details, we\'ve got you covered. Plan with ease and focus on what matters – creating an unforgettable experience for you and your guests.'**
+  String get onboardingDesc2;
+
+  /// No description provided for @onboardingTitle3.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect with Friends & Share Moments'**
+  String get onboardingTitle3;
+
+  /// No description provided for @onboardingDesc3.
+  ///
+  /// In en, this message translates to:
+  /// **'Make every event memorable by sharing the experience with others. Our platform lets you invite friends, keep everyone in the loop, and celebrate moments together. Capture and share the excitement with your network, so you can relive the highlights and cherish the memories.'**
+  String get onboardingDesc3;
+
+  /// No description provided for @welcomeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome Back ✨'**
+  String get welcomeBack;
+
+  /// No description provided for @noEventsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No events found'**
+  String get noEventsFound;
+
+  /// No description provided for @all.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get all;
+
+  /// No description provided for @sport.
+  ///
+  /// In en, this message translates to:
+  /// **'Sport'**
+  String get sport;
+
+  /// No description provided for @birthday.
+  ///
+  /// In en, this message translates to:
+  /// **'Birthday'**
+  String get birthday;
+
+  /// No description provided for @meeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting'**
+  String get meeting;
+
+  /// No description provided for @holiday.
+  ///
+  /// In en, this message translates to:
+  /// **'Holiday'**
+  String get holiday;
+
+  /// No description provided for @exhibition.
+  ///
+  /// In en, this message translates to:
+  /// **'Exhibition'**
+  String get exhibition;
+
+  /// No description provided for @gaming.
+  ///
+  /// In en, this message translates to:
+  /// **'Gaming'**
+  String get gaming;
+
+  /// No description provided for @workshop.
+  ///
+  /// In en, this message translates to:
+  /// **'Workshop'**
+  String get workshop;
+
+  /// No description provided for @bookClub.
+  ///
+  /// In en, this message translates to:
+  /// **'Book Club'**
+  String get bookClub;
+
+  /// No description provided for @birthdayEventTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Birthday'**
+  String get birthdayEventTitle;
+
+  /// No description provided for @birthdayEventDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a Birthday Party'**
+  String get birthdayEventDescription;
+
+  /// No description provided for @meetingEventTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting'**
+  String get meetingEventTitle;
+
+  /// No description provided for @meetingEventDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting for Updating The Development Method'**
+  String get meetingEventDescription;
+
+  /// No description provided for @exhibitionEventTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Exhibition'**
+  String get exhibitionEventTitle;
+
+  /// No description provided for @exhibitionEventDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'International Art Exhibition 2026'**
+  String get exhibitionEventDescription;
+
+  /// No description provided for @holidayEventTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Holiday'**
+  String get holidayEventTitle;
+
+  /// No description provided for @holidayEventDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Summer Holiday Gathering'**
+  String get holidayEventDescription;
+
+  /// No description provided for @sportsEventTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sports'**
+  String get sportsEventTitle;
+
+  /// No description provided for @sportsEventDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Annual Sports Day & Tournament'**
+  String get sportsEventDescription;
+
+  /// No description provided for @gamingEventTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Gaming'**
+  String get gamingEventTitle;
+
+  /// No description provided for @gamingEventDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Gaming Night & Esports Competition'**
+  String get gamingEventDescription;
+
+  /// No description provided for @workshopEventTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Work Shop'**
+  String get workshopEventTitle;
+
+  /// No description provided for @workshopEventDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Creative Skills Workshop & Hands-on Training'**
+  String get workshopEventDescription;
+
+  /// No description provided for @bookClubEventTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Book Club'**
+  String get bookClubEventTitle;
+
+  /// No description provided for @bookClubEventDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly Book Club Reading & Discussion'**
+  String get bookClubEventDescription;
+
+  /// No description provided for @home.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get home;
+
+  /// No description provided for @map.
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get map;
+
+  /// No description provided for @love.
+  ///
+  /// In en, this message translates to:
+  /// **'Love'**
+  String get love;
+
+  /// No description provided for @profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profile;
 }
 
 class _AppLocalizationsDelegate

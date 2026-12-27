@@ -23,7 +23,7 @@ class OnboardingItem extends StatelessWidget {
         children: [
           Image.asset(
             image,
-            height: MediaQuery.of(context).size.height * 0.4,
+            height: MediaQuery.of(context).size.height * 0.38,
             fit: BoxFit.contain,
           ),
           const SizedBox(height: 24),
@@ -33,13 +33,13 @@ class OnboardingItem extends StatelessWidget {
               color: Theme.of(context).colorScheme.primary,
               fontWeight: FontWeight.bold,
             ),
-            textAlign: TextAlign.left,
+            textAlign: TextAlign.start,
           ),
           const SizedBox(height: 16),
           Text(
             description,
             style: AppStyles.inter16(context),
-            textAlign: TextAlign.left,
+            textAlign: TextAlign.start,
           ),
         ],
       ),

@@ -1,16 +1,257 @@
-# evently_app
+# دليل مشروع Evently (Evently App Codebase Guide) 📱🎉
 
-A new Flutter project.
+تطبيق **Evently** هو تطبيق Flutter مصمم لإدارة واستكشاف وتنظيم الفعاليات والمناسبات (Events). يعتمد المشروع على أسلوب معماري نظيف مقسم حسب الميزات (**Feature-First Architecture**) مع دعم كامل للغتين (العربية والإنجليزية) والوضعين الفاتح والداكن (Light & Dark Themes).
 
-## Getting Started
+---
 
-This project is a starting point for a Flutter application.
+## 📑 فهرس المحتويات
+1. [الهيكل العام للمشروع](#-الهيكل-العام-للمشروع)
+2. [شرح تفصيلي لكل ملف في المشروع](#-شرح-تفصيلي-لكل-ملف-في-المشروع)
+   - [نقطة الانطلاق (Root)](#نقطة-الانطلاق-root)
+   - [المجلد الأساسي المشترك (Core)](#1-المجلد-الأساسي-المشترك-libcore)
+   - [الميزات (Features)](#2-الميزات-libfeatures)
+     - [التهيئة والترحيب (Onboarding)](#أ-التهيئة-والترحيب-featuresonboarding)
+     - [الهيكل الحاوي للشاشات (Layout)](#ب-الهيكل-الحاوي-للشاشات-featureslayout)
+     - [الرئيسية والفعاليات (Home)](#ج-الرئيسية-والفعاليات-featureshome)
+     - [المفضلة (Love)](#د-المفضلة-featureslove)
+     - [الملف الشخصي والإعدادات (Profile)](#هـ-الملف-الشخصي-والإعدادات-featuresprofile)
+   - [الترجمة وتعدد اللغات (Localization)](#3-الترجمة-وتعدد-اللغات-libl10n)
+   - [إعدادات المشروع والحزم (Configuration)](#4-إعدادات-المشروع-والحزم)
+3. [دورة حياة وسير التطبيق (Application Flow)](#-دورة-حياة-وسير-التطبيق)
+4. [المهام القادمة لإكمال التطبيق (Roadmap)](#-المهام-القادمة-لإكمال-التطبيق)
 
-A few resources to get you started if this is your first Flutter project:
+---
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## 🏗 الهيكل العام للمشروع
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```text
+lib/
+├── core/
+│   ├── constants/       # الثوابت كالألوان والصور
+│   ├── providers/       # مزودات الحالة المشتركة (State Management)
+│   ├── routes/          # إدارة المسارات والتنقل
+│   ├── theme/           # الثيمات وأنماط النصوص
+│   ├── utils/           # دوال وأدوات مساعدة (الأحجام، تحويل الأرقام)
+│   └── widgets/         # مكونات واجهة مستخدم قابلة لإعادة الاستخدام
+├── features/
+│   ├── onboarding/      # شاشات الترحيب والتهيئة
+│   ├── layout/          # الشاشة الحاوية للـ BottomNavigationBar
+│   ├── home/            # شاشة الفعاليات الرئيسية
+│   ├── love/            # شاشة المفضلة
+│   └── profile/         # الملف الشخصي وإعدادات الثيم واللغة
+├── l10n/                # ملفات الترجمة (Ar / En)
+└── main.dart            # نقطة انطلاق التطبيق
+```
+
+---
+
+## 🔍 شرح تفصيلي لكل ملف في المشروع
+
+### نقطة الانطلاق (Root)
+
+#### `lib/main.dart`
+* **الوظيفة:** نقطة الدخول الرئيسية للتطبيق (`main()`).
+* **الدور:**
+  1. يقوم بتهيئة Flutter والأدوات الأساسية مع تفعيل شاشة البداية الأصلية (`FlutterNativeSplash.preserve`).
+  2. حقن مزود الإعدادات `SettingsProvider` في قمة شجرة التطبيق عبر `MultiProvider`.
+  3. بناء `MaterialApp` وضبط الثيم الفاتح والداكن ووضع الثيم (`themeMode`)، واللغة الحالية (`locale`)، وتحديد مسار البداية (`AppRoutes.onboardingStart`) ونظام التوجيه (`AppRouter.onGenerateRoute`).
+
+---
+
+### 1. المجلد الأساسي المشترك (`lib/core/`)
+
+#### أ. الثوابت (`core/constants/`)
+* **`app_assets.dart`:**
+  * يحتوي على مسارات جميع الصور وملفات الـ SVG المستخدمة في التطبيق مجمعة داخل كلاس واحد (`AppAssets`) لتفادي الأخطاء الإملائية، مثل أيقونات البار السفلي، لوجوهات الـ Onboarding، وخلفيات بطاقات الفعاليات في الوضعين الفاتح والداكن.
+* **`app_colors.dart`:**
+  * يحتوي على لوحة الألوان الموحدة للتطبيق مقسمة إلى:
+    * `LightColors`: الألوان الأساسية، لون الخلفية الفاتحة، الأبيض، وتدرجات الرمادي والأسود، وألوان التمييز (الأحمر، البرتقالي، الأزرق...).
+    * `DarkColors`: ألوان الوضع الليلي كالخلفية الداكنة، والأسود وتدرجاته، مع الحفاظ على تناسق ألوان الـ Brand.
+
+#### ب. مزودات الحالة (`core/providers/`)
+* **`settings_provider.dart`:**
+  * كلاس يرث من `ChangeNotifier` ويدير إعدادين أساسيين:
+    1. **الثيم (`themeMode`)**: التبديل بين `ThemeMode.light` و `ThemeMode.dark` و `ThemeMode.system`.
+    2. **اللغة (`locale`)**: التبديل بين العربية (`ar`) والإنجليزية (`en`).
+  * يستخدم مكتبة `shared_preferences` لتخزين هذه التفضيلات في ذاكرة الجهاز واسترجاعها تلقائياً عند فتح التطبيق.
+
+#### ج. المسارات والتنقل (`core/routes/`)
+* **`app_routes.dart`:**
+  * يحتوي على الثوابت النصية لأسماء الشاشات (مثل: `/onboardingStart`, `/onboarding`, `/home`, `/layout`).
+* **`app_router.dart`:**
+  * يحتوي على دالة `onGenerateRoute` المسؤولة عن استقبال اسم المسار (`RouteSettings.name`) وبناء الـ `MaterialPageRoute` الخاص بالشاشة المطلوبة، مع وجود شاشة افتراضية توضح عدم وجود مسار معرف في حال حدوث خطأ.
+
+#### د. المظهر والخطوط (`core/theme/`)
+* **`app_theme.dart`:**
+  * يحتوي على دالتين ثابتتين: `getLightTheme` و `getDarkTheme`.
+  * يقوم بضبط ألوان الـ Scaffold، والـ AppBar، والـ BottomNavigationBar، والـ FloatingActionButton، والـ BottomSheet.
+  * يحدد الخط ديناميكياً: **`Cairo`** إذا كانت اللغة عربية، و **`Inter`** إذا كانت إنجليزية.
+* **`app_styles.dart`:**
+  * يجمع جميع أنماط النصوص وأحجامها وأوزانها في دوال ثابتة (مثل `inter24`, `inter16`, `poppins64Bold`...).
+  * يتحقق تلقائياً من لغة التطبيق لتبديل عائلة الخط إلى `Cairo` عند الحاجة، كما يربط حجم الخط بنظام القياس المتجاوب `sp(context)`.
+
+#### هـ. الأدوات المساعدة (`core/utils/`)
+* **`size_config.dart`:**
+  * أداة لجعل التصميم متجاوباً (Responsive Design) مع مختلف أحجام الشاشات (Mobile, Tablet, Desktop).
+  * توفر امتداداً (Extension) باسم `ResponsiveText` على الأرقام `sp(context)` يقوم بقياس وتعديل حجم الخط بحسب عرض شاشة الجهاز مع تحديد حد أدنى وحد أقصى للحماية من التشوّه.
+* **`string_extensions.dart`:**
+  * يحتوي على امتداد `replaceArabicNumber` لتحويل الأرقام الإنجليزية (0-9) إلى أرقام عربية مشرقية (٠-٩) عند الحاجة لعرضها في الواجهات العربية.
+
+#### و. الويدجتس المشتركة (`core/widgets/`)
+* **`settings_toggle_row.dart`:**
+  * صف مخصص لعرض خيار إعداد (مثل خيار اللغة أو الثيم) وبجانبه زر تبديل متحرك جذاب (`AnimatedToggleSwitch.dual`).
+* **`custom_tab_switch.dart`:**
+  * ويدجت زر سويتش مخصص ومتحرك يحتوي على أيقونتين ومؤشر دائري ينزلق بسلاسة بين الطرفين.
+* **`selection_bottom_sheet.dart`:**
+  * ورقة سفلية (BottomSheet) عامة وقابلة لإعادة الاستخدام، تستقبل قائمة عناصر `SelectionItem` لعرض خيارات قابلة للاختيار (تُستخدم لاختيار الثيم أو اللغة) مع إظهار أيقونة صح بجانب الخيار المحدد.
+
+---
+
+### 2. الميزات (`lib/features/`)
+
+---
+
+#### أ. التهيئة والترحيب (`features/onboarding/`)
+
+* **الشاشات (`screens/`):**
+  * **`onboarding_start_screen.dart`:**
+    * الشاشة الأولى التي تفتح بعد تثبيت التطبيق.
+    * تقوم بإخفاء الـ Native Splash Screen.
+    * تتيح للمستخدم ضبط لغة وثيم التطبيق مبكراً عبر أزرار تبديل أنيقة مع أعلام الدول (`country_flags`) قبل الدخول للشاشات التعريفية.
+  * **`onboarding_screen.dart`:**
+    * شاشة الـ Onboarding الرئيسية التي تحتوي على `PageView` بثلاث صفحات تشرح ميزات التطبيق.
+    * تحتوي في الأسفل على زر للرجوع، ومؤشر نقاط يوضح الصفحة الحالية، وزر للتقديم ينقل المستخدم إلى شاشة الـ `Layout` بعد آخر صفحة.
+* **الويدجتس (`widgets/`):**
+  * **`onboarding_header.dart`:**
+    * هيدر بسيط يعرض لوجو واسم التطبيق `Evently`.
+  * **`onboarding_item.dart`:**
+    * القالب الموحد لصفحة الـ Onboarding، يعرض الصورة التوضيحية، العنوان الرئيسي، والوصف.
+  * **`onboarding_nav_button.dart`:**
+    * زر دائري مخصص للتنقل (أيقونة سهم محاطة بإطار دائري يتغير لونه حسب تفعيل أو تعطيل الزر).
+  * **`page_indicator_dots.dart`:**
+    * مؤشر الصفحات السفلي المكون من نقاط/كبسولات مستطيلة تتمدد بنعومة (`AnimatedContainer`) للإشارة إلى الصفحة النشطة حالياً.
+
+---
+
+#### ب. الهيكل الحاوي للشاشات (`features/layout/`)
+
+* **`layout_screen.dart`:**
+  * الشاشة الحاوية الأساسية للتطبيق بعد تجاوز الـ Onboarding.
+  * تحتوي على:
+    1. **`BottomNavigationBar`**: شريط تنقل سفلي بأربع وجهات:
+       * **Home** (الرئيسية)
+       * **Map** (الخريطة - قيد الإنشاء)
+       * **Love** (المفضلة - قيد الإنشاء)
+       * **Profile** (الملف الشخصي)
+    2. **`FloatingActionButton`**: زر دائري في المنتصف مخصص لإنشاء حدث جديد (+).
+    3. عرض الصفحة الحالية حسب العنصر المختار من الـ Bar.
+
+---
+
+#### ج. الرئيسية والفعاليات (`features/home/`)
+
+* **الموديل (`models/`):**
+  * **`event_model.dart`:**
+    * نموذج بيانات الحدث/الفعالية (`EventModel`).
+    * الحقول:
+      * `id`: المعرف الفريد للحدث.
+      * `title`: عنوان الحدث.
+      * `description`: وصف الحدث.
+      * `bgImageLight` / `bgImageDark`: مسارات الصور الخلفية للوضعين الفاتح والداكن.
+      * `day` / `month`: يوم وشهر الحدث.
+      * `category`: تصنيف الفعالية (مثل Sport, Birthday, Meeting...).
+      * `isFavorite`: قيمة بوليانية لتحديد ما إذا كان الحدث مضافاً للمفضلة.
+* **الشاشة (`screens/`):**
+  * **`home_tab.dart`:**
+    * التبويب الرئيسي الذي يظهر داخل الـ `LayoutScreen`.
+    * **الجزء العلوي (Header):** خلفية ملونة بحواف دائرية سفلية، تعرض رسالة ترحيبية، اسم المستخدم، اختصار اللغة، والموقع الجغرافي.
+    * **شريط الفلاتر (Category Chips):** قائمة أفقية قابلة للتمرير لاختيار التصنيف لتصفية الفعاليات.
+    * **قائمة الفعاليات:** `ListView` يعرض بطاقات الأحداث المطابقة للتصنيف، أو رسالة "No events found" في حال عدم وجود فعاليات.
+* **الويدجتس (`widgets/`):**
+  * **`category_chip.dart`:**
+    * شريحة التصنيف المستديرة (تتكون من أيقونة واسم التصنيف)، ويتغير لونها وحدودها عند اختيارها.
+  * **`event_card.dart`:**
+    * بطاقة الحدث؛ تعرض صورة الخلفية المناسبة للثيم (Dark/Light)، وشارة التاريخ، وتدرج لوني لتسهيل قراءة العنوان، والوصف، وزر التبديل للمفضلة (أيقونة القلب).
+  * **`event_date_badge.dart`:**
+    * شارة صغيرة تطفو أعلى كارت الحدث تعرض رقم اليوم واسم الشهر بتصميم أنيق ومميز.
+* **المزودات (`providers/`):**
+  * مجلد مجهز لاستقبال مزود حالة الفعاليات (`EventsProvider`) لنقل منطق الفعاليات من الشاشة إلى State Management منظم.
+
+---
+
+#### د. المفضلة (`features/love/`)
+* **`screens/`:**
+  * مجلد مجهز لإنشاء شاشة المفضلة (`LoveTab` أو `FavoritesScreen`) لعرض الأحداث التي قام المستخدم بإضافتها للمفضلة.
+
+---
+
+#### هـ. الملف الشخصي والإعدادات (`features/profile/`)
+
+* **الشاشة (`screens/`):**
+  * **`profile_tab.dart`:**
+    * تبويب الملف الشخصي؛ يعرض صورة المستخدم واسمه وبريده الإلكتروني داخل هيدر مميز.
+    * يعرض خيارات تغيير اللغة وخيار تغيير الثيم.
+    * يحتوي في الأسفل على زر تسجيل الخروج (Logout).
+* **الويدجتس (`widgets/`):**
+  * **`language_bottom_sheet.dart`:**
+    * تفتح شيت سفلي لاختيار لغة التطبيق (الإنجليزية أو العربية) بالاعتماد على `SelectionBottomSheet`.
+  * **`theme_bottom_sheet.dart`:**
+    * تفتح شيت سفلي لاختيار ثيم التطبيق (فاتح أو داكن) بالاعتماد على `SelectionBottomSheet`.
+
+---
+
+### 3. الترجمة وتعدد اللغات (`lib/l10n/`)
+
+* **`app_en.arb`:**
+  * ملف النصوص باللغة الإنجليزية في صيغة JSON/ARB.
+* **`app_ar.arb`:**
+  * ملف النصوص المقابلة باللغة العربية.
+* **`app_localizations.dart` وملفاتها المولدة تلقائياً:**
+  * كود Flutter المولد تلقائياً لتمكين استدعاء النصوص بسهولة في أي ويدجت عبر `AppLocalizations.of(context)!.keyName`.
+
+---
+
+### 4. إعدادات المشروع والحزم
+
+* **`pubspec.yaml`:**
+  * يحدد اسم التطبيق، إصدار الـ SDK، والأصول (Assets).
+  * أبرز المكتبات المستخدمة:
+    * `provider`: لإدارة الحالة (State Management).
+    * `shared_preferences`: لحفظ إعدادات المستخدم محلياً.
+    * `google_fonts`: لتحميل واستخدام خطوط `Cairo`, `Inter`, `Poppins`, `Roboto`, `Jockey One`.
+    * `flutter_svg`: لعرض أيقونات الفيكتور SVG.
+    * `flutter_native_splash`: شاشة البداية الأصلية قبل إقلاع فلاتر.
+    * `animated_toggle_switch`: أزرار تبديل متحركة للإعدادات.
+    * `country_flags`: لعرض أعلام الدول في شاشة إعدادات اللغة.
+    * `intl`: لتنسيق التواريخ والأرقام والترجمة.
+
+---
+
+## 🔄 دورة حياة وسير التطبيق
+
+```mermaid
+flowchart TD
+    Splash["شاشة البداية (Native Splash)"] --> StartScreen["OnboardingStartScreen\n(تحديد الثيم واللغة)"]
+    StartScreen --> OnboardingPages["OnboardingScreen\n(3 صفحات تعريفية عبر PageView)"]
+    OnboardingPages --> Layout["LayoutScreen\n(Bottom Navigation Bar)"]
+    
+    Layout --> TabHome["HomeTab\n(استعراض وتصفية الفعاليات)"]
+    Layout --> TabMap["Map\n(الخريطة - قادمة)"]
+    Layout --> TabLove["Love\n(المفضلة - قادمة)"]
+    Layout --> TabProfile["ProfileTab\n(الملف الشخصي وتعديل الإعدادات)"]
+```
+
+---
+
+## 🚀 المهام القادمة لإكمال التطبيق (Roadmap)
+
+1. **إنشاء مزود حالة الفعاليات (`EventsProvider`):**
+   * نقل قائمة الـ `allEvents` من الحالة المحلية لشاشة `HomeTab` إلى Provider داخل مجلد `lib/features/home/providers/`.
+2. **بناء شاشة المفضلة (`LoveTab`):**
+   * داخل `lib/features/love/screens/`، عرض الفعاليات التي تحمل `isFavorite == true`.
+3. **شاشة إنشاء حدث (`Create Event Screen`):**
+   * ربط زر الـ Floating Action Button لفتح نموذج لإضافة حدث وتاريخ ومكان وتصنيف.
+4. **شاشة الخريطة (`Map Tab`):**
+   * دمج Google Maps لعرض أماكن الفعاليات.
+5. **المصادقة (Authentication):**
+   * بناء شاشات تسجيل الدخول وإنشاء الحساب وربط زر تسجيل الخروج في شاشة البروفايل بها.
