@@ -1,13 +1,13 @@
 import 'package:evently_app/core/constants/app_colors.dart';
-import 'package:evently_app/core/providers/settings_provider.dart';
 import 'package:evently_app/core/theme/app_styles.dart';
 import 'package:evently_app/core/utils/size_config.dart';
 import 'package:evently_app/features/home/providers/events_provider.dart';
 import 'package:evently_app/features/home/widgets/category_chip.dart';
 import 'package:evently_app/features/home/widgets/event_card.dart';
+import 'package:evently_app/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:evently_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class HomeTab extends StatelessWidget {
   const HomeTab({super.key});
@@ -16,7 +16,8 @@ class HomeTab extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final l = AppLocalizations.of(context)!;
-    final settingsProvider = context.watch<SettingsProvider>();
+    final settingsCubit = context.read<SettingsCubit>();
+    final settingsState = context.watch<SettingsCubit>().state;
     final eventsProvider = context.watch<EventsProvider>();
     final isDark = theme.brightness == Brightness.dark;
 
@@ -90,7 +91,7 @@ class HomeTab extends StatelessWidget {
                         // Toggle Theme Icon
                         GestureDetector(
                           onTap: () {
-                            settingsProvider.changeTheme(
+                            settingsCubit.changeTheme(
                               isDark ? ThemeMode.light : ThemeMode.dark,
                             );
                           },
@@ -106,8 +107,8 @@ class HomeTab extends StatelessWidget {
                         // Toggle Language Pill
                         GestureDetector(
                           onTap: () {
-                            final current = settingsProvider.locale.languageCode;
-                            settingsProvider.changeLanguage(
+                            final current = settingsState.locale.languageCode;
+                            settingsCubit.changeLanguage(
                               current == 'en' ? 'ar' : 'en',
                             );
                           },
@@ -121,7 +122,7 @@ class HomeTab extends StatelessWidget {
                               borderRadius: BorderRadius.circular(8),
                             ),
                             child: Text(
-                              settingsProvider.locale.languageCode.toUpperCase(),
+                              settingsState.locale.languageCode.toUpperCase(),
                               style: AppStyles.inter14(context).copyWith(
                                 color: langPillFg,
                                 fontWeight: FontWeight.bold,
