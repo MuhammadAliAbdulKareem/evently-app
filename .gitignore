@@ -39,8 +39,9 @@ app.*.symbols
 # Obfuscation related
 app.*.map.json
 
-# Local Figma reference exports (not committed)
+# Local Figma reference exports & local agent configs (not committed)
 /design_refs/
+/.agents/
 
 # Android Studio will place build artifacts here
 /android/app/debug

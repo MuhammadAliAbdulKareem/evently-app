@@ -1,18 +1,18 @@
 import 'package:evently_app/core/constants/app_assets.dart';
-import 'package:evently_app/core/providers/settings_provider.dart';
 import 'package:evently_app/core/theme/app_styles.dart';
 import 'package:evently_app/features/profile/widgets/language_bottom_sheet.dart';
 import 'package:evently_app/features/profile/widgets/theme_bottom_sheet.dart';
+import 'package:evently_app/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:evently_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ProfileTab extends StatelessWidget {
   const ProfileTab({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final settingsProvider = context.watch<SettingsProvider>();
+    final settingsState = context.watch<SettingsCubit>().state;
     final localizations = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
@@ -86,7 +86,7 @@ class ProfileTab extends StatelessWidget {
                 children: [
                   _SettingsRow(
                     label: localizations.language,
-                    value: settingsProvider.locale.languageCode == 'en'
+                    value: settingsState.locale.languageCode == 'en'
                         ? localizations.english
                         : localizations.arabic,
                     onTap: () {

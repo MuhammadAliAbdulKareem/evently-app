@@ -1,41 +1,19 @@
 import 'package:evently_app/core/constants/app_assets.dart';
-import 'package:evently_app/core/providers/settings_provider.dart';
 import 'package:evently_app/features/home/models/event_model.dart';
 import 'package:evently_app/features/home/providers/events_provider.dart';
 import 'package:evently_app/features/layout/screens/layout_screen.dart';
 import 'package:evently_app/features/onboarding/screens/onboarding_start_screen.dart';
+import 'package:evently_app/features/settings/presentation/cubit/settings_cubit.dart';
+import 'package:evently_app/injection/dependency_injection.dart';
 import 'package:evently_app/main.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  group('SettingsProvider', () {
-    test('loads defaults and persists theme, language, and onboarding',
-        () async {
-      SharedPreferences.setMockInitialValues({});
-      final prefs = await SharedPreferences.getInstance();
-
-      final provider = SettingsProvider(prefs: prefs);
-      await provider.loadSettings();
-
-      expect(provider.themeMode, ThemeMode.system);
-      expect(provider.locale, const Locale('en'));
-      expect(provider.hasSeenOnboarding, isFalse);
-
-      await provider.changeTheme(ThemeMode.dark);
-      await provider.changeLanguage('ar');
-      await provider.completeOnboarding();
-
-      final reloaded = SettingsProvider(prefs: prefs);
-      await reloaded.loadSettings();
-
-      expect(reloaded.themeMode, ThemeMode.dark);
-      expect(reloaded.locale, const Locale('ar'));
-      expect(reloaded.hasSeenOnboarding, isTrue);
-    });
+  tearDown(() async {
+    await sl.reset();
   });
 
   group('EventsProvider', () {
@@ -82,12 +60,13 @@ void main() {
         (WidgetTester tester) async {
       SharedPreferences.setMockInitialValues({});
       final prefs = await SharedPreferences.getInstance();
-      final settings = SettingsProvider(prefs: prefs);
+      await initDependencies(prefs: prefs);
+      final settingsCubit = sl<SettingsCubit>();
       final events = EventsProvider(prefs: prefs);
-      await Future.wait([settings.loadSettings(), events.loadEvents()]);
+      await Future.wait([settingsCubit.loadSettings(), events.loadEvents()]);
 
       await tester.pumpWidget(
-        MyApp(settingsProvider: settings, eventsProvider: events),
+        MyApp(settingsCubit: settingsCubit, eventsProvider: events),
       );
       await tester.pumpAndSettle();
 
@@ -98,12 +77,13 @@ void main() {
         (WidgetTester tester) async {
       SharedPreferences.setMockInitialValues({'hasSeenOnboarding': true});
       final prefs = await SharedPreferences.getInstance();
-      final settings = SettingsProvider(prefs: prefs);
+      await initDependencies(prefs: prefs);
+      final settingsCubit = sl<SettingsCubit>();
       final events = EventsProvider(prefs: prefs);
-      await Future.wait([settings.loadSettings(), events.loadEvents()]);
+      await Future.wait([settingsCubit.loadSettings(), events.loadEvents()]);
 
       await tester.pumpWidget(
-        MyApp(settingsProvider: settings, eventsProvider: events),
+        MyApp(settingsCubit: settingsCubit, eventsProvider: events),
       );
       await tester.pumpAndSettle();
 
