@@ -1,4 +1,6 @@
 class AppAssets {
+  AppAssets._();
+
   static const String _images = 'assets/images';
 
   static const String eventlyIcon = '$_images/evently_icon.png';
