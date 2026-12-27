@@ -1,0 +1,255 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // This security rules file assumes the following data structures:
+    //
+    // Collection: users
+    // Document ID: {uid} (must match Firebase Auth request.auth.uid)
+    // Contains PII (email) — strictly owner-only read, no client list/delete.
+    // Fields:
+    //   - uid: string (required, immutable, 1..128 chars, must equal doc id & auth uid)
+    //   - name: string (required, 1..100 chars, non-blank after trim)
+    //   - email: string (required, immutable, 3..254 chars, valid email format)
+    //   - favoriteEventIds: list<string> (required, max 500 items; event IDs 1..128 chars)
+    //   - createdAt: timestamp (required, immutable, recent on create)
+    //
+    // Collection: events
+    // Document ID: {eventId} (1..128 chars)
+    // Shared event discovery collection — readable by any authenticated user.
+    // Contains no user PII (ownerId is a Firebase Auth UID only).
+    // Fields:
+    //   - id: string (required, immutable, 1..128 chars, must equal eventId)
+    //   - ownerId: string (required, immutable, 1..128 chars, must equal auth uid on create)
+    //   - title: string (required, 1..120 chars, non-blank after trim)
+    //   - description: string (required, 1..2000 chars, non-blank after trim)
+    //   - category: string (required, enum: 'sport', 'birthday', 'meeting',
+    //               'holiday', 'exhibition', 'gaming', 'workshop', 'bookClub')
+    //   - dateTime: timestamp (required)
+    //   - lat: number | null (optional, range -90..90 when non-null)
+    //   - lng: number | null (optional, range -180..180 when non-null)
+    //   - city: string | null (optional, 0..100 chars when non-null)
+    //   - country: string | null (optional, 0..100 chars when non-null)
+    //   - createdAt: timestamp (required, immutable, recent on create)
+    //   - updatedAt: timestamp (required, recent on create and update)
+    //
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the request is from an authenticated Firebase Auth user
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if the authenticated user owns the path-scoped resource
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Check if the authenticated user owns the existing event document
+    function isEventOwner() {
+      return isAuthenticated() && resource.data.ownerId == request.auth.uid;
+    }
+
+    // Verify all required fields are present on the post-write document
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    // Verify the post-write document contains only explicitly allowlisted keys
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    // Ensure specified fields are not added, removed, or modified on update
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // Validate a required string's length bounds
+    function isValidString(value, minLen, maxLen) {
+      return value is string &&
+        value.size() >= minLen &&
+        value.size() <= maxLen;
+    }
+
+    // Validate a required string is bounded and not solely whitespace
+    function isValidNonBlankString(value, minLen, maxLen) {
+      return isValidString(value, minLen, maxLen) &&
+        value.trim().size() >= 1;
+    }
+
+    // Validate email format (aligned with AppValidators._emailRegex)
+    function isValidEmail(email) {
+      return isValidString(email, 3, 254) &&
+        email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    // Validate optional/nullable string field length bounds
+    function isValidOptionalNullableString(data, field, minLen, maxLen) {
+      return !(field in data) ||
+        data[field] == null ||
+        isValidString(data[field], minLen, maxLen);
+    }
+
+    // Validate optional/nullable numeric coordinate within [minVal, maxVal]
+    // (Rejects NaN/Infinity as comparisons evaluate to false.)
+    function isValidOptionalCoord(data, field, minVal, maxVal) {
+      return !(field in data) ||
+        data[field] == null ||
+        (data[field] is number &&
+         data[field] >= minVal &&
+         data[field] <= maxVal);
+    }
+
+    // Validate favorite event ID list size (and sample boundary elements;
+    // CEL has no loop primitive to inspect every element of an arbitrary list).
+    function isValidEventIdList(items, maxSize) {
+      return items is list &&
+        items.size() <= maxSize &&
+        (items.size() == 0 || (
+          isValidString(items[0], 1, 128) &&
+          isValidString(items[items.size() - 1], 1, 128)
+        ));
+    }
+
+    // Validate timestamp is recent (within the last 5 minutes, not in the future).
+    // Works seamlessly with FieldValue.serverTimestamp() (equals request.time).
+    function isRecent(time) {
+      return time is timestamp &&
+        time > request.time - duration.value(5, 'm') &&
+        time <= request.time;
+    }
+
+    // Validate allowed event categories
+    function isValidEventCategory(category) {
+      return category in [
+        'sport',
+        'birthday',
+        'meeting',
+        'holiday',
+        'exhibition',
+        'gaming',
+        'workshop',
+        'bookClub'
+      ];
+    }
+
+    // ===============================================================
+    // Domain Validators (Called in BOTH create and update rules)
+    // ===============================================================
+
+    function isValidUser(data, uid) {
+      let allowedFields = [
+        'uid',
+        'name',
+        'email',
+        'favoriteEventIds',
+        'createdAt'
+      ];
+      return hasRequiredFields(data, allowedFields) &&
+        hasOnlyAllowedFields(data, allowedFields) &&
+        isValidString(data.uid, 1, 128) &&
+        data.uid == uid &&
+        isValidNonBlankString(data.name, 1, 100) &&
+        isValidEmail(data.email) &&
+        isValidEventIdList(data.favoriteEventIds, 500) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidEvent(data, eventId) {
+      let requiredFields = [
+        'id',
+        'ownerId',
+        'title',
+        'description',
+        'category',
+        'dateTime',
+        'createdAt',
+        'updatedAt'
+      ];
+      let allowedFields = [
+        'id',
+        'ownerId',
+        'title',
+        'description',
+        'category',
+        'dateTime',
+        'lat',
+        'lng',
+        'city',
+        'country',
+        'createdAt',
+        'updatedAt'
+      ];
+      return hasRequiredFields(data, requiredFields) &&
+        hasOnlyAllowedFields(data, allowedFields) &&
+        isValidString(data.id, 1, 128) &&
+        data.id == eventId &&
+        isValidString(data.ownerId, 1, 128) &&
+        isValidNonBlankString(data.title, 1, 120) &&
+        isValidNonBlankString(data.description, 1, 2000) &&
+        isValidEventCategory(data.category) &&
+        data.dateTime is timestamp &&
+        isValidOptionalCoord(data, 'lat', -90, 90) &&
+        isValidOptionalCoord(data, 'lng', -180, 180) &&
+        isValidOptionalNullableString(data, 'city', 0, 100) &&
+        isValidOptionalNullableString(data, 'country', 0, 100) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // User profiles (contain PII: email). Owner-only read/create/update;
+    // no collection listing and no client-side deletion.
+    match /users/{uid} {
+      allow get: if isOwner(uid);
+      allow list: if false;
+
+      allow create: if isOwner(uid) &&
+        isValidUser(request.resource.data, uid) &&
+        isRecent(request.resource.data.createdAt);
+
+      allow update: if isOwner(uid) &&
+        isValidUser(request.resource.data, uid) &&
+        areImmutableFieldsUnchanged(['uid', 'createdAt', 'email']);
+
+      allow delete: if false;
+    }
+
+    // Shared events collection. Any authenticated user can discover/query events.
+    // Only the creator (ownerId) can update or delete their own events.
+    match /events/{eventId} {
+      allow read: if isAuthenticated();
+
+      allow create: if isAuthenticated() &&
+        isValidEvent(request.resource.data, eventId) &&
+        request.resource.data.ownerId == request.auth.uid &&
+        isRecent(request.resource.data.createdAt) &&
+        isRecent(request.resource.data.updatedAt);
+
+      allow update: if isEventOwner() &&
+        isValidEvent(request.resource.data, eventId) &&
+        areImmutableFieldsUnchanged(['id', 'ownerId', 'createdAt']) &&
+        isRecent(request.resource.data.updatedAt);
+
+      allow delete: if isEventOwner();
+    }
+
+    // Default deny all other paths and subcollections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

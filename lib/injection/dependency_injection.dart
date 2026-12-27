@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:evently_app/features/settings/data/datasources/settings_local_data_source.dart';
 import 'package:evently_app/features/settings/data/repositories/settings_repository_impl.dart';
 import 'package:evently_app/features/settings/domain/repositories/settings_repository.dart';
@@ -6,6 +7,7 @@ import 'package:evently_app/features/settings/domain/usecases/get_settings_useca
 import 'package:evently_app/features/settings/domain/usecases/set_language_usecase.dart';
 import 'package:evently_app/features/settings/domain/usecases/set_theme_mode_usecase.dart';
 import 'package:evently_app/features/settings/presentation/cubit/settings_cubit.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -18,6 +20,14 @@ Future<void> initDependencies({SharedPreferences? prefs}) async {
   if (!sl.isRegistered<SharedPreferences>()) {
     final sharedPreferences = prefs ?? await SharedPreferences.getInstance();
     sl.registerSingleton<SharedPreferences>(sharedPreferences);
+  }
+  if (!sl.isRegistered<FirebaseAuth>()) {
+    sl.registerLazySingleton<FirebaseAuth>(() => FirebaseAuth.instance);
+  }
+  if (!sl.isRegistered<FirebaseFirestore>()) {
+    sl.registerLazySingleton<FirebaseFirestore>(
+      () => FirebaseFirestore.instance,
+    );
   }
 
   // Feature: Settings

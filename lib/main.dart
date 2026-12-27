@@ -4,7 +4,9 @@ import 'package:evently_app/core/theme/app_theme.dart';
 import 'package:evently_app/features/home/providers/events_provider.dart';
 import 'package:evently_app/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:evently_app/features/settings/presentation/cubit/settings_state.dart';
+import 'package:evently_app/firebase_options.dart';
 import 'package:evently_app/injection/dependency_injection.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
@@ -15,6 +17,10 @@ import 'l10n/app_localizations.dart';
 Future<void> main() async {
   final widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
   FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
+
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
 
   await initDependencies();
 
